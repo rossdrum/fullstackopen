@@ -1,0 +1,2 @@
+### Get the number of people and the current server time (200, HTML)
+GET http://localhost:3001/info

@@ -1,0 +1,8 @@
+@baseUrl = http://localhost:3001
+@personId = 1
+
+### Get an existing person (200, unless they have been deleted)
+GET {{baseUrl}}/api/persons/{{personId}}
+
+### Get a nonexistent person (404)
+GET {{baseUrl}}/api/persons/nonexistent

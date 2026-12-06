@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:3001
+
+# Run these requests in order. The DELETE uses the ID from the POST response.
+### Create a note to delete (200)
+# @name createForDelete
+POST {{baseUrl}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "Temporary note for testing deletion",
+  "important": false
+}
+
+### Delete the newly created note (204, no response body)
+DELETE {{baseUrl}}/api/notes/{{createForDelete.response.body.$.id}}
+
+### Confirm the note was deleted (404)
+GET {{baseUrl}}/api/notes/{{createForDelete.response.body.$.id}}
+
+### Delete a nonexistent note (204, no response body)
+DELETE {{baseUrl}}/api/notes/nonexistent

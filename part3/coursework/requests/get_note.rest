@@ -1,0 +1,8 @@
+@baseUrl = http://localhost:3001
+@noteId = 1
+
+### Get an existing note (200, unless it has been deleted)
+GET {{baseUrl}}/api/notes/{{noteId}}
+
+### Get a nonexistent note (404)
+GET {{baseUrl}}/api/notes/nonexistent

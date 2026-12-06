@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:3001
+
+### Create an important note (200 with the new note and its ID)
+POST {{baseUrl}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "REST Client makes testing APIs easy",
+  "important": true
+}
+
+### Create a note without importance (200, important defaults to false)
+POST {{baseUrl}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "Importance defaults to false"
+}
+
+### Reject missing content (400, error: content missing)
+POST {{baseUrl}}/api/notes
+Content-Type: application/json
+
+{
+  "important": true
+}
+
+### Reject empty content (400, error: content missing)
+POST {{baseUrl}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "",
+  "important": false
+}

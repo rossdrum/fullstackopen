@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:3001
+
+### Create a person (200 with the new person and their ID)
+# @name createPerson
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "REST Client {{$guid}}",
+  "number": "040-1234567"
+}
+
+### Reject a duplicate name (400, error: name must be unique)
+# Run createPerson above first. This uses the name from its response.
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "{{createPerson.response.body.$.name}}",
+  "number": "050-7654321"
+}
+
+### Reject a missing name (400, error: name or number missing)
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "number": "040-1234567"
+}
+
+### Reject a missing number (400, error: name or number missing)
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Missing number"
+}
+
+### Reject an empty name (400, error: name or number missing)
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "",
+  "number": "040-1234567"
+}
+
+### Reject an empty number (400, error: name or number missing)
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Empty number",
+  "number": ""
+}

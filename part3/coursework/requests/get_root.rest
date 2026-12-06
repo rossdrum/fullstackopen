@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3001
+
+### Get the home page (200, Hello World HTML)
+GET {{baseUrl}}/
+
+### Request an unknown endpoint (404, error: unknown endpoint)
+GET {{baseUrl}}/api/unknown

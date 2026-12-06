@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:3001
+
+# Run these requests in order. The DELETE uses the ID from the POST response.
+### Create a person to delete (200)
+# @name createForDelete
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Temporary person {{$guid}}",
+  "number": "040-0000000"
+}
+
+### Delete the newly created person (204, no response body)
+DELETE {{baseUrl}}/api/persons/{{createForDelete.response.body.$.id}}
+
+### Confirm the person was deleted (404)
+GET {{baseUrl}}/api/persons/{{createForDelete.response.body.$.id}}
+
+### Delete a nonexistent person (204, no response body)
+DELETE {{baseUrl}}/api/persons/nonexistent
